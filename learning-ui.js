@@ -42,14 +42,38 @@ function chapterLecture(chapter){
  title.id='chapter-lecture';
  box.setAttribute('aria-labelledby',title.id);
  box.append(el('div','eyebrow','BÀI GIẢNG THEO CHƯƠNG'),title);
- for(const {heading,text} of lecture.sections){
-   const part=el('section','lecture-part');
-   part.append(el('h3','',heading),el('p','',text));
-   box.append(part);
- }
+ const objective=el('section','lecture-goal');
+ objective.append(el('h3','','Mục tiêu chương'),el('p','',lecture.sections[0].text));
+ box.append(objective);
+ const contents=el('nav','lecture-toc');
+ contents.setAttribute('aria-label','Mục lục bài giảng');
+ const blocks=el('div','lecture-units');
+ lecture.units.forEach((unit,i)=>{
+   const id='lecture-'+chapter.id+'-'+(i+1);
+   const group=el('section','lecture-unit');
+   group.id=id;
+   const header=el('h3','',unit.title);
+   header.tabIndex=-1;
+   group.append(header);
+   const jump=el('a','soft',unit.title);
+   jump.href='#'+id;
+   jump.addEventListener('click',e=>{e.preventDefault();header.focus({preventScroll:true});group.scrollIntoView({block:'start'})});
+   contents.append(jump);
+   for(const {heading,text} of unit.sections){
+     const part=el('section','lecture-part');
+     part.append(el('h4','',heading),el('p','',text));
+     group.append(part);
+   }
+   blocks.append(group);
+ });
+ box.append(contents,blocks);
  const exercise=el('section','visual-example');
  const pool=QUESTIONS.filter(q=>q.chapter===chapter.id&&q.map).sort((a,b)=>a.map-b.map);
  exercise.append(el('h3','','Thực hành sau bài giảng'),el('p','',pool.length+' câu bám theo các nội dung vừa học. Sau mỗi câu, đọc lời giải và thử tự giải thích lại bằng lời của bạn.'),btn('Làm bài tập của chương','btn',()=>{start([...pool]);window.scrollTo(0,0)}));
- box.append(exercise);
+ const worked=el('details','lecture-worked');
+ worked.append(el('summary','','Xem một ví dụ có lời giải trước khi luyện'));
+ const question=pool[0];
+ worked.append(el('p','',question.question),el('strong','',question.options['ABCD'.indexOf(question.answer)]),el('p','',question.explain));
+ box.append(worked,exercise);
  return box;
 }
