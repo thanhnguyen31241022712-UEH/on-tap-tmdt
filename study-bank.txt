@@ -1,0 +1,105 @@
+﻿Tổng quan Web
+Internet|Hạ tầng kết nối các mạng|Web hoạt động trên Internet cùng với các dịch vụ khác như email.
+HTTP|Quy tắc trao đổi yêu cầu và phản hồi|Trình duyệt gửi yêu cầu, máy chủ trả trạng thái, tiêu đề và nội dung nếu có.
+URL fragment|Phần sau dấu #|Trình duyệt dùng nó để điều hướng trong trang, phần này không thuộc yêu cầu HTTP.
+GET|Lấy dữ liệu hoặc tìm kiếm|Ví dụ bộ lọc sản phẩm có thể nằm trong query để lưu lại URL.
+POST|Gửi dữ liệu để xử lý|Ví dụ gửi biểu mẫu tạo đơn. Để bảo vệ đường truyền vẫn cần HTTPS.
+Cookie|Thông tin trình duyệt có thể gửi cùng yêu cầu|Cookie phù hợp với phạm vi của yêu cầu có thể được gửi tự động.
+Session|Trạng thái phiên phía máy chủ|Mã phiên thường liên kết trình duyệt với dữ liệu phía máy chủ.
+Web động|Máy chủ tạo nội dung dựa trên yêu cầu|Trang giỏ hàng có thể hiển thị khác nhau theo người dùng và tồn kho.
+Backend|Xử lý nghiệp vụ và dữ liệu|Khi mua hàng, backend cần kiểm tra tồn kho trước khi xác nhận.
+Kiểm thử|Xác minh chức năng trước khi triển khai|Thử cả trường hợp thông thường và lỗi, chẳng hạn giỏ trống hoặc hết hàng.
+HTML
+title|Tên tài liệu trên tab trình duyệt|Thẻ title nằm trong head. h1 là tiêu đề trong nội dung trang.
+meta charset|Khai báo cách giải mã ký tự|UTF-8 giúp trình duyệt đọc đúng văn bản tiếng Việt.
+article|Nội dung tương đối độc lập|Một bài viết riêng có thể dùng article, còn section chia nội dung theo chủ đề.
+alt|Văn bản thay thế của ảnh|Ảnh sản phẩm có ý nghĩa cần mô tả hữu ích, còn src trỏ tới tệp ảnh.
+href|Đích của liên kết|href có thể là URL tương đối hoặc fragment trỏ đến một id.
+caption|Tên hoặc lời mô tả bảng|caption hỗ trợ người đọc hiểu bảng trước khi xem số liệu.
+th|Ô tiêu đề bảng|Dùng th cho tên cột hoặc hàng, td cho giá trị dữ liệu.
+label for|Liên kết nhãn với id của input|Khi bấm nhãn, trình duyệt có thể đưa focus đến đúng điều khiển.
+name|Tên trường dùng trong dữ liệu gửi|id giúp nhận diện phần tử, nhưng input chỉ có id thường không tạo cặp tên–giá trị.
+required|Ràng buộc nhập liệu trên trình duyệt|Nó hỗ trợ người dùng khi submit, còn server vẫn phải kiểm tra dữ liệu.
+CSS
+Selector hậu duệ|Chọn phần tử con ở mọi cấp phù hợp|.card .price chọn cả giá nằm sâu trong một phần tử trung gian.
+Selector con trực tiếp|Chọn phần tử có quan hệ cha–con ngay lập tức|.card > .price không chọn giá nằm sâu hơn một cấp.
+Selector kết hợp lớp|Yêu cầu hai lớp trên cùng phần tử|.card.sale khác .card .sale vì không có khoảng trắng.
+Specificity|So độ đặc hiệu trong các khai báo cùng mức cascade|Thứ tự xuất hiện chỉ phân thắng thua khi các tiêu chí trước đó ngang nhau.
+padding|Khoảng cách giữa nội dung và viền|Để văn bản cách viền nút, tăng padding.
+margin|Khoảng cách ngoài viền|Dùng margin để tách các thẻ khỏi phần tử lân cận.
+border-box|Kích thước khai báo gồm cả padding và border|Hộp rộng 200px có padding ngang 20px tổng cộng và viền 4px thì nội dung còn 176px.
+Flexbox|Bố cục theo một trục chính|Xác định flex-direction trước khi dùng justify-content và align-items.
+Grid|Bố cục theo hàng và cột|Phù hợp để các thẻ sản phẩm cùng bám cột và hàng.
+Media query|Áp dụng CSS theo điều kiện môi trường|Ví dụ giảm từ ba cột xuống một cột khi viewport hẹp.
+visibility hidden|Ẩn phần tử nhưng thường giữ chỗ|Khác display none, vốn loại hộp khỏi bố cục.
+transition|Nội suy khi thuộc tính đổi giá trị|Ví dụ đổi màu dần khi hover nếu thuộc tính màu có transition.
+JavaScript
+let|Khai báo biến có phạm vi khối và cho gán lại|Biến let bên trong khối không tự xuất hiện bên ngoài khối.
+const|Khai báo binding không cho gán lại|Đối tượng được gán cho const vẫn có thể thay đổi thuộc tính.
+===|So sánh nghiêm ngặt|3 và chuỗi 3 khác kiểu nên kết quả là false.
+return|Trả giá trị từ hàm về nơi gọi|Hàm không trả rõ giá trị sẽ cho undefined.
+push|Thêm phần tử vào cuối mảng hiện tại|Giá trị trả về của push là độ dài mới.
+map|Tạo mảng kết quả từ callback|Nhân đôi từng giá trị là trường hợp phù hợp.
+querySelector|Lấy phần tử đầu tiên khớp selector|Nếu không khớp, kết quả là null.
+querySelectorAll|Lấy danh sách tĩnh các phần tử khớp|Danh sách có thể chứa nhiều phần tử, kể cả không có phần tử nào.
+input.value|Đọc giá trị nhập hiện tại|Thông thường giá trị là chuỗi, cần chuyển kiểu nếu muốn tính số.
+addEventListener|Đăng ký hàm xử lý sự kiện|Có thể đăng ký callback cho click hoặc submit.
+preventDefault|Chặn hành vi mặc định của sự kiện|Trong submit có thể dùng để xử lý form bằng JavaScript.
+Tham chiếu mảng|Hai biến có thể trỏ đến một mảng|Nếu b = a thì b.push(2) có thể làm thay đổi kết quả quan sát từ a.
+Frontend nâng cao
+container|Vùng chứa Bootstrap có giới hạn theo breakpoint|Thích hợp khi muốn nội dung không kéo hết màn hình quá rộng.
+container-fluid|Vùng chứa rộng toàn phần|Phù hợp khi muốn vùng chứa dùng hết chiều rộng khả dụng.
+row|Hàng trong hệ lưới Bootstrap|Các cột thông thường được đặt trong row.
+col-md-6|Chiếm một nửa hàng từ breakpoint md|Hệ lưới có 12 cột, 6 trên 12 là một nửa.
+Bootstrap component|Mẫu giao diện như navbar hoặc modal|Các thành phần tương tác có thể cần JavaScript của Bootstrap.
+jQuery selector|Tìm phần tử theo cú pháp selector|Đọc dấu chấm và khoảng trắng trước khi áp dụng phương thức.
+jQuery on|Đăng ký xử lý sự kiện|Có thể gắn handler cho click trên tập phần tử được chọn.
+Ajax|Trao đổi dữ liệu và cập nhật một phần trang|Ví dụ tải bộ lọc sản phẩm mà không điều hướng sang trang mới.
+Sass variable|Lưu giá trị dùng lại khi biên dịch|Một màu thương hiệu có thể dùng ở nhiều quy tắc.
+Sass mixin|Khối quy tắc dùng lại, có thể nhận tham số|Khai báo bằng @mixin và gọi bằng @include.
+ASP.NET MVC
+Model|Biểu diễn dữ liệu và quy tắc|Mô hình sản phẩm có thể lưu tên và giá.
+View|Trình bày dữ liệu cho người dùng|View dùng model được truyền vào để kết xuất giao diện.
+Controller|Tiếp nhận và điều phối yêu cầu|Action có thể trả view, chuyển hướng hoặc kiểu kết quả khác.
+Route|Ánh xạ URL đến action|Theo route quy ước, /Products/Edit/7 có thể gọi Edit với id 7.
+Razor|Kết hợp markup với C#|Dùng biểu thức để hiển thị dữ liệu từ model trong view.
+Layout|Khung trang dùng chung|Header và footer có thể đặt trong layout để dùng cho nhiều view.
+Partial view|Một phần giao diện tái sử dụng|Ví dụ cùng một mẫu thẻ sản phẩm dùng trong nhiều màn hình.
+Validation|Kiểm tra dữ liệu nhập|Nếu form POST không hợp lệ, trả lại biểu mẫu cùng lỗi để người dùng sửa.
+EF migration|Mô tả thay đổi schema|Cần áp dụng migration vào đúng cơ sở dữ liệu đích.
+LINQ Where|Lọc các phần tử theo điều kiện|Ví dụ lấy sản phẩm có giá trong khoảng chọn.
+CRUD Update|Sửa dữ liệu đã tồn tại|GET có thể mở biểu mẫu, POST tiếp nhận giá trị sửa và thực hiện kiểm tra.
+Chuyển hướng sau POST|Gửi người dùng đến URL khác sau khi lưu|Cách này giúp khi tải lại danh sách, trình duyệt lặp GET thay vì gửi lại form.
+Node.js
+Node.js|Môi trường chạy JavaScript ngoài trình duyệt|Mã Node có thể làm việc với hệ thống tệp và HTTP.
+V8|Engine thực thi JavaScript dùng trong Node.js|V8 chạy JavaScript, còn Node cung cấp thêm API của môi trường.
+npm|Công cụ quản lý gói và chạy script|package.json mô tả phụ thuộc và lệnh của dự án.
+Express|Framework web có thể chạy trên Node.js|Node có sẵn mô-đun HTTP ngay cả khi không dùng Express.
+listen|Bắt đầu nghe trên cổng chỉ định|Nếu dùng cổng 8080, URL truy cập cần chỉ đúng cổng đó.
+req.url|Đọc URL được yêu cầu|Handler có thể dùng thông tin này để phân biệt đường dẫn.
+res.statusCode|Đặt trạng thái HTTP của phản hồi|Ví dụ trả 404 khi tài nguyên yêu cầu không tồn tại.
+res.end|Kết thúc phản hồi|Có thể gửi phần nội dung cuối rồi báo đã hoàn tất phản hồi.
+I/O bất đồng bộ|Cho chương trình tiếp tục trong lúc chờ tác vụ I/O|Khi kết quả sẵn sàng thì chương trình xử lý theo cơ chế bất đồng bộ.
+Callback nặng|Có thể chặn việc xử lý callback JavaScript khác|Vòng lặp đồng bộ mất nhiều thời gian khiến yêu cầu khác phải đợi.
+PHP
+PHP|Ngôn ngữ kịch bản thường chạy phía máy chủ|Trình duyệt nhận đầu ra, chẳng hạn HTML, sau khi máy chủ thực thi mã.
+Apache|Máy chủ web trong ví dụ XAMPP|Apache tiếp nhận yêu cầu HTTP và phối hợp với môi trường PHP.
+htdocs|Thư mục web gốc trong cấu hình XAMPP điển hình|Tệp đặt tại đây có thể truy cập qua localhost khi máy chủ chạy.
+MySQL|Hệ quản trị cơ sở dữ liệu|Có thể lưu dữ liệu sản phẩm và đơn hàng.
+Biến PHP|Tên biến bắt đầu bằng $|Ví dụ $quantity biểu diễn số lượng.
+Dấu chấm|Toán tử nối chuỗi PHP|'SP' . 5 cho chuỗi SP5.
+$_GET|Dữ liệu từ chuỗi truy vấn|Với ?page=2, có thể đọc $_GET['page'].
+$_POST|Dữ liệu biểu mẫu POST phù hợp|Giá trị form vẫn cần được kiểm tra kiểu và miền hợp lệ.
+echo|Xuất nội dung trong PHP|Đầu ra có thể được đưa vào thân phản hồi gửi về trình duyệt.
+Tham số truy vấn database|Truyền giá trị qua cơ chế tham số|Tránh ghép thẳng dữ liệu nhập vào câu truy vấn.
+React
+JSX|Cú pháp mô tả giao diện trong JavaScript|Component có thể trả JSX để mô tả phần hiển thị.
+Props|Dữ liệu truyền vào component|Component con đọc props do component cha truyền xuống.
+State|Dữ liệu component quản lý qua các lần render|Dùng setter để yêu cầu React cập nhật giao diện từ state mới.
+Key|Định danh ổn định của phần tử trong danh sách|Khi danh sách có thể đổi thứ tự, ID ổn định thường phù hợp hơn chỉ số.
+Controlled input|Ô nhập có giá trị được điều khiển từ state|onChange cập nhật state, rồi value phản ánh giá trị mới.
+useEffect|Đồng bộ component với hệ thống bên ngoài|Ví dụ đăng ký sự kiện và dọn đăng ký khi cần.
+Promise.all|Chờ tất cả promise đầu vào thành công|Kết quả giữ thứ tự đầu vào, kể cả khi các promise xong khác thứ tự.
+Fetch|Gửi yêu cầu HTTP và nhận đối tượng Response|Cần kiểm tra response.ok nếu muốn phân biệt HTTP lỗi.
+Context|Chia sẻ giá trị với component bên dưới|Ví dụ chủ đề màu có thể được đọc ở nhiều cấp trong cây.
+Client routing|Đổi nội dung theo URL phía trình duyệt|Có thể chuyển màn hình ứng dụng mà không tải lại toàn trang.
