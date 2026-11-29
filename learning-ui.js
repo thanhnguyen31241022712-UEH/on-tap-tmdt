@@ -35,3 +35,21 @@ function quizKeyboard(event){
   if(key==='h'){const hint=document.querySelector('#app details');if(hint)hint.open=!hint.open}
 }
 document.addEventListener('keydown',quizKeyboard);
+function chapterLecture(chapter){
+ const lecture=LECTURES[chapter.id];
+ const box=el('article','card visuals lecture');
+ const title=el('h2','',lecture.title);
+ title.id='chapter-lecture';
+ box.setAttribute('aria-labelledby',title.id);
+ box.append(el('div','eyebrow','BÀI GIẢNG THEO CHƯƠNG'),title);
+ for(const {heading,text} of lecture.sections){
+   const part=el('section','lecture-part');
+   part.append(el('h3','',heading),el('p','',text));
+   box.append(part);
+ }
+ const exercise=el('section','visual-example');
+ const pool=QUESTIONS.filter(q=>q.chapter===chapter.id&&q.map).sort((a,b)=>a.map-b.map);
+ exercise.append(el('h3','','Thực hành sau bài giảng'),el('p','',pool.length+' câu bám theo các nội dung vừa học. Sau mỗi câu, đọc lời giải và thử tự giải thích lại bằng lời của bạn.'),btn('Làm bài tập của chương','btn',()=>{start([...pool]);window.scrollTo(0,0)}));
+ box.append(exercise);
+ return box;
+}
