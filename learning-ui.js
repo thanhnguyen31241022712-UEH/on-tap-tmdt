@@ -17,6 +17,12 @@ function visualLesson(c){
     const link=el('a','text-btn','Mở ảnh để phóng to');
     link.href=picture.src;link.target='_blank';link.rel='noopener';
     pane.append(link);
+    const pool=QUESTIONS.filter(q=>q.chapter===c.id&&q.map===index+1);
+    if(pool.length){
+      const action=el('div','actions');
+      action.append(btn('Luyện ngay sơ đồ này','btn',()=>start([...pool])));
+      pane.append(action);
+    }
   }
   items.forEach((item,i)=>tabs.append(btn(item.title,'soft',()=>select(i))));
   const practice=btn('Thử một tình huống của chương','btn',()=>start(QUESTIONS.filter(q=>q.chapter===c.id)));box.append(tabs,pane,practice);select(0);return box;
